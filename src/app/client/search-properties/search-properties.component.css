@@ -49,7 +49,7 @@
 .search-bar {
   display: flex;
   gap: 16px;
-  align-items: center;
+  align-items: flex-end;
   flex-wrap: wrap;
 }
 
@@ -58,15 +58,26 @@
   min-width: 300px;
 }
 
+/* Ensure form field input area aligns with buttons */
+.search-input ::ng-deep .mat-mdc-form-field-wrapper {
+  padding-bottom: 0;
+}
+
+.search-input ::ng-deep .mat-mdc-text-field-wrapper {
+  margin-top: 0;
+}
+
 .search-button {
   height: 56px;
   min-width: 120px;
+  margin-bottom: 0;
 }
 
 .filter-toggle {
   height: 56px;
   min-width: 120px;
   position: relative;
+  margin-bottom: 0;
 }
 
 .filter-badge {

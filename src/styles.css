@@ -137,188 +137,120 @@ mat-form-field {
   border-width: 2px !important;
 }
 
-/* Make labels always visible - not floating */
+/* Form Field Label Styling - Consolidated and Clean */
+
+/* Form field label container - ensure it's a block with proper spacing */
 .mat-mdc-form-field-label {
-  color: var(--corp-text-secondary) !important;
-  font-weight: 400 !important;
-  position: static !important;
-  transform: none !important;
-  margin-bottom: 8px !important;
   display: block !important;
-  font-size: 14px !important;
-}
-
-.mat-mdc-form-field.mat-focused .mat-mdc-form-field-label {
-  color: var(--corp-primary) !important;
-}
-
-/* Force labels to always show above input */
-.mat-mdc-form-field .mat-mdc-floating-label {
-  position: static !important;
-  transform: none !important;
-  pointer-events: auto !important;
-  margin-bottom: 8px !important;
-  display: block !important;
-  font-size: 14px !important;
-}
-
-.mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
-  transform: none !important;
-  color: var(--corp-primary) !important;
-}
-
-/* Always show the label notch/placeholder area */
-.mdc-notched-outline__notch {
-  border: none !important;
-  padding: 0 !important;
-}
-
-/* Adjust input padding when label is always visible */
-.mat-mdc-form-field-label-always-float .mat-mdc-text-field-wrapper {
-  padding-top: 16px !important;
-}
-
-/* Alternative: Use mat-label explicitly instead of placeholder */
-mat-label {
-  display: block !important;
-  color: var(--corp-text-secondary) !important;
-  font-size: 14px !important;
-  font-weight: 400 !important;
   margin-bottom: 8px !important;
   position: static !important;
 }
 
-.mat-mdc-input-element {
-  color: var(--corp-text-primary) !important;
-  caret-color: var(--corp-primary) !important;
-  font-size: 14px !important;
-}
-
-.mat-mdc-input-element::placeholder {
-  color: var(--corp-text-disabled) !important;
-  opacity: 1;
-}
-
-/* Hide placeholder when using mat-label above */
-.mat-mdc-form-field mat-label ~ input::placeholder {
-  opacity: 0;
-}
-
-/* Show label above input field always */
-.mat-mdc-text-field-wrapper {
-  padding-top: 0 !important;
-}
-
-.mdc-text-field--outlined .mdc-notched-outline {
-  top: 0 !important;
-}
-
-.mdc-text-field--outlined .mdc-floating-label {
-  position: static !important;
-  transform: none !important;
-  top: auto !important;
-  left: auto !important;
-  margin-bottom: 8px !important;
-  display: block !important;
-}
-
-.mdc-text-field--outlined .mdc-floating-label--float-above {
-  transform: none !important;
-  font-size: 14px !important;
-}
-
-/* More comprehensive label visibility fix */
-.mdc-text-field {
-  margin-top: 0 !important;
-}
-
-.mdc-text-field--outlined .mdc-floating-label {
-  position: absolute !important;
-  top: -10px !important;
-  left: 0 !important;
-  transform: none !important;
-  font-size: 12px !important;
-  background-color: var(--corp-surface) !important;
-  padding: 0 4px !important;
-  color: var(--corp-text-secondary) !important;
-  pointer-events: none !important;
+/* Ensure the entire label area (including required marker) has proper structure */
+.mat-mdc-form-field-label > * {
+  display: inline !important;
   white-space: nowrap !important;
 }
 
-.mdc-text-field--outlined .mdc-floating-label--float-above {
-  top: -10px !important;
-  transform: none !important;
-  font-size: 12px !important;
-  color: var(--corp-text-secondary) !important;
+/* Label wrapper - make it inline-flex to keep label and asterisk together */
+.mat-mdc-form-field-label-wrapper {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 4px !important;
+  position: static !important;
+  white-space: nowrap !important;
+  flex-wrap: nowrap !important;
+  max-width: 100% !important;
 }
 
-.mdc-text-field--focused .mdc-floating-label,
-.mdc-text-field--focused .mdc-floating-label--float-above {
-  color: var(--corp-primary) !important;
+/* Force label container to keep everything on one line */
+.mat-mdc-form-field-label {
+  white-space: nowrap !important;
+  overflow: visible !important;
 }
 
-/* Show label even when input is empty */
-.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-floating-label {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: none !important;
-}
-
-/* Make placeholder work as visible label when field is empty */
-.mat-mdc-form-field:not(.mat-focused) .mdc-text-field--outlined:not(.mdc-text-field--disabled) input::placeholder {
-  opacity: 1 !important;
-  color: var(--corp-text-secondary) !important;
-  font-size: 14px !important;
-}
-
-.mat-mdc-form-field.mat-focused .mdc-text-field--outlined input::placeholder {
-  opacity: 0.6 !important;
-}
-
-/* Ensure mat-label always shows above input */
+/* mat-label styling - inline display to flow with required marker */
 mat-label {
-  display: block !important;
+  display: inline !important;
   position: static !important;
   transform: none !important;
   color: var(--corp-text-secondary) !important;
   font-size: 14px !important;
   font-weight: 400 !important;
-  margin-bottom: 8px !important;
+  margin: 0 !important;
   line-height: 1.5 !important;
+  vertical-align: baseline !important;
+}
+
+.mat-mdc-form-field-label-wrapper mat-label {
+  display: inline !important;
 }
 
 .mat-mdc-form-field.mat-focused mat-label {
   color: var(--corp-primary) !important;
 }
 
-/* Force labels to always float above - workaround for floating label behavior */
-.mat-mdc-form-field:not(.mat-form-field-should-float) .mdc-floating-label,
-.mat-mdc-form-field .mdc-floating-label {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: translateY(-20px) scale(0.75) !important;
-  color: var(--corp-text-secondary) !important;
-  font-size: 12px !important;
-  pointer-events: none !important;
+/* Required marker (asterisk) - ensure it's inline and positioned correctly */
+.mat-mdc-form-field-required-marker {
+  display: inline !important;
+  color: var(--corp-error) !important;
+  margin-left: 4px !important;
+  margin-right: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+  font-size: 14px !important;
+  vertical-align: baseline !important;
+  line-height: 1.5 !important;
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  flex-shrink: 0 !important;
+  float: none !important;
 }
 
-.mat-mdc-form-field.mat-focused .mdc-floating-label,
-.mat-mdc-form-field.mat-form-field-should-float .mdc-floating-label {
-  transform: translateY(-20px) scale(0.75) !important;
-  color: var(--corp-primary) !important;
+/* Ensure required marker appears in label wrapper context */
+.mat-mdc-form-field-label-wrapper .mat-mdc-form-field-required-marker {
+  display: inline !important;
+  order: 2 !important;
 }
 
-/* When using mat-label, don't show floating label */
+/* If required marker is sibling to label wrapper, position it inline */
+.mat-mdc-form-field-label + .mat-mdc-form-field-required-marker,
+.mat-mdc-form-field-label-wrapper + .mat-mdc-form-field-required-marker {
+  display: inline !important;
+  margin-left: 4px !important;
+  vertical-align: baseline !important;
+}
+
+/* Floating label required marker (when not using mat-label) */
+.mdc-floating-label--required::after {
+  content: '*' !important;
+  display: inline !important;
+  color: var(--corp-error) !important;
+  margin-left: 2px !important;
+  font-size: 14px !important;
+  vertical-align: baseline !important;
+}
+
+/* When using mat-label, hide the floating label and notch */
 .mat-mdc-form-field mat-label ~ .mdc-floating-label {
   display: none !important;
 }
 
-/* Ensure label notch doesn't interfere when using mat-label */
 .mat-mdc-form-field mat-label ~ .mdc-notched-outline__notch {
   display: none !important;
 }
 
-/* Universal fix: Force all floating labels to always show above input */
+/* Hide placeholder when using mat-label */
+.mat-mdc-form-field mat-label ~ input::placeholder,
+.mat-mdc-form-field mat-label ~ textarea::placeholder {
+  opacity: 0 !important;
+}
+
+/* Floating label styling - when NOT using mat-label */
 .mdc-text-field--outlined .mdc-floating-label {
   opacity: 1 !important;
   visibility: visible !important;
@@ -332,32 +264,78 @@ mat-label {
   transition: color 0.2s ease !important;
 }
 
-/* Always show floating label even when input is empty */
-.mdc-text-field--outlined:not(.mdc-text-field--disabled):not(.mdc-text-field--filled) .mdc-floating-label {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: translateY(-20px) scale(0.75) !important;
-}
-
 .mdc-text-field--outlined.mdc-text-field--focused .mdc-floating-label,
-.mdc-text-field--outlined.mdc-text-field--filled .mdc-floating-label--float-above,
 .mdc-text-field--outlined.mdc-text-field--filled .mdc-floating-label {
   transform: translateY(-20px) scale(0.75) !important;
   color: var(--corp-primary) !important;
 }
 
-/* Make placeholder visible but subtle when field has mat-label */
-.mat-mdc-form-field mat-label ~ input::placeholder,
-.mat-mdc-form-field mat-label ~ textarea::placeholder {
-  opacity: 0.5 !important;
+/* Ensure floating label is visible even when input is empty */
+.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-floating-label {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Placeholder styling when no mat-label */
+.mat-mdc-form-field:not(:has(mat-label)) .mdc-text-field--outlined input::placeholder,
+.mat-mdc-form-field:not(:has(mat-label)) .mdc-text-field--outlined textarea::placeholder {
+  opacity: 0.8 !important;
+  color: var(--corp-text-secondary) !important;
+}
+
+/* Input and textarea element styling */
+.mat-mdc-input-element {
+  color: var(--corp-text-primary) !important;
+  caret-color: var(--corp-primary) !important;
+  font-size: 14px !important;
+}
+
+.mat-mdc-input-element::placeholder {
   color: var(--corp-text-disabled) !important;
 }
 
-/* Show placeholder more prominently when no mat-label and field is empty */
-.mat-mdc-form-field:not(.mat-form-field-should-float):not(:has(mat-label)) input::placeholder,
-.mat-mdc-form-field:not(.mat-form-field-should-float):not(:has(mat-label)) textarea::placeholder {
-  opacity: 0.8 !important;
-  color: var(--corp-text-secondary) !important;
+/* Form field wrapper adjustments */
+.mat-mdc-text-field-wrapper {
+  padding-top: 0 !important;
+}
+
+.mdc-text-field {
+  margin-top: 0 !important;
+}
+
+.mdc-text-field--outlined .mdc-notched-outline {
+  top: 0 !important;
+}
+
+/* Label notch styling */
+.mdc-notched-outline__notch {
+  border: none !important;
+  padding: 0 !important;
+}
+
+/* Ensure consistent spacing and alignment for textareas */
+.mat-mdc-form-field textarea.mat-mdc-input-element {
+  min-height: 56px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  padding-left: 16px;
+  padding-right: 16px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Ensure textarea wrapper has same height behavior as input */
+.mat-mdc-form-field:has(textarea) .mat-mdc-text-field-wrapper {
+  padding-top: 0 !important;
+}
+
+.mat-mdc-form-field:has(textarea) .mdc-text-field--outlined {
+  min-height: 56px;
+}
+
+/* Align textarea outline properly */
+.mat-mdc-form-field:has(textarea) .mdc-notched-outline {
+  top: 0 !important;
 }
 
 /* Hide all Material icons globally - using text alternatives */
