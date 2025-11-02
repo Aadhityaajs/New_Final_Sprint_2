@@ -480,6 +480,20 @@ button.back-button mat-icon {
   background-color: var(--corp-primary) !important;
 }
 
+/* Ensure checkbox and radio button labels are readable */
+.mat-mdc-radio-button .mdc-form-field__label,
+.mat-mdc-checkbox .mdc-form-field__label,
+.mat-mdc-radio-button .mat-radio-label-content,
+.mat-mdc-checkbox-label {
+  color: var(--corp-text-primary) !important;
+  font-size: 14px !important;
+}
+
+/* Specific override for form field labels in radio/checkbox */
+.mdc-form-field__label {
+  color: var(--corp-text-primary) !important;
+}
+
 .mat-mdc-radio-button.mat-mdc-radio-checked
   .mdc-radio__native-control:checked
   ~ .mdc-radio__background

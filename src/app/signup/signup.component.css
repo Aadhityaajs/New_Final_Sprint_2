@@ -6,6 +6,43 @@
   animation: fadeInUp 0.3s ease-out;
 }
 
+/* Radio button (Host/Client toggle) text styling - ensure readability */
+.role-option .mat-mdc-radio-button {
+  color: #212121 !important;
+}
+
+.role-option .mat-mdc-radio-button .mdc-form-field__label,
+.role-option .mat-mdc-radio-button .mat-radio-label-content {
+  color: #212121 !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+}
+
+/* Terms checkbox text styling - ensure readability - pure black */
+.terms-group .mat-mdc-checkbox {
+  color: #000000 !important;
+}
+
+.terms-group .mat-mdc-checkbox .mdc-form-field__label,
+.terms-group .mat-mdc-checkbox-label,
+.terms-group .mat-mdc-checkbox .mdc-form-field__label *,
+.terms-group .mat-mdc-checkbox-label * {
+  color: #000000 !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+}
+
+/* Force all text content in terms group to be black */
+.terms-group,
+.terms-group * {
+  color: #000000 !important;
+}
+
+/* Exception: keep links green */
+.terms-group .link {
+  color: #8ec07c !important;
+}
+
 @keyframes fadeInUp {
   from {
     opacity: 0;
